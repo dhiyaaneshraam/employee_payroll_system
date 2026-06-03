@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayrollPro — Payslip</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <span>PayrollPro</span>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Employees
+            </a>
+            <a href="add-employee.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Add Employee
+            </a>
+            <a href="payslip.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Payslip
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="avatar">KV</div>
+            <div>
+                <div class="user-name">Admin</div>
+                <div class="user-role">HR Manager</div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Payslip Generator</h1>
+                <p class="page-sub">Calculate and view employee payslip</p>
+            </div>
+            <a href="index.html" class="btn-outline">← Back</a>
+        </div>
+
+        <!-- Search -->
+        <div class="form-card" style="margin-bottom: 24px;">
+            <div style="display:flex; gap:16px; align-items:flex-end;">
+                <div class="form-group" style="flex:1; margin:0;">
+                    <label>Select Employee</label>
+                    <select id="empSelect" onchange="loadPayslip()">
+                        <option value="">-- Select Employee --</option>
+                        <option value="1|Ravi Kumar|Engineering|55000|2023-01-15">1 — Ravi Kumar</option>
+                        <option value="2|Priya Sharma|HR|40000|2022-06-01">2 — Priya Sharma</option>
+                        <option value="3|Arjun Das|Finance|48000|2023-09-10">3 — Arjun Das</option>
+                        <option value="4|Sneha Reddy|Engineering|62000|2021-03-22">4 — Sneha Reddy</option>
+                        <option value="5|Karthik Menon|Marketing|38000|2023-07-01">5 — Karthik Menon</option>
+                        <option value="6|Divya Nair|HR|42000|2022-11-15">6 — Divya Nair</option>
+                        <option value="7|Amit Patel|Finance|51000|2020-08-10">7 — Amit Patel</option>
+                        <option value="8|Lakshmi Iyer|Engineering|70000|2019-05-05">8 — Lakshmi Iyer</option>
+                        <option value="21|Harish Chandra|Engineering|72000|2018-10-10">21 — Harish Chandra</option>
+                        <option value="25|Prasad Venkat|Admin|34000|2022-01-09">25 — Prasad Venkat</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payslip -->
+        <div id="payslipCard" class="payslip-card" style="display:none;">
+            <div class="payslip-top">
+                <div>
+                    <div class="ps-company">PayrollPro Inc.</div>
+                    <div class="ps-title">SALARY SLIP</div>
+                    <div class="ps-month" id="psMonth"></div>
+                </div>
+                <div class="ps-emp-info">
+                    <div class="ps-avatar" id="psAvatar"></div>
+                    <div>
+                        <div class="ps-name" id="psName"></div>
+                        <div class="ps-dept" id="psDept"></div>
+                        <div class="ps-id" id="psId"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payslip-body">
+                <div class="ps-section">
+                    <div class="ps-section-title">Earnings</div>
+                    <div class="ps-row"><span>Basic Salary</span><span id="psBasic"></span></div>
+                    <div class="ps-row"><span>HRA (40%)</span><span id="psHRA"></span></div>
+                    <div class="ps-row"><span>DA (20%)</span><span id="psDA"></span></div>
+                    <div class="ps-row total-row"><span>Gross Salary</span><span id="psGross"></span></div>
+                </div>
+                <div class="ps-section">
+                    <div class="ps-section-title">Deductions</div>
+                    <div class="ps-row deduct"><span>PF (12%)</span><span id="psPF"></span></div>
+                    <div class="ps-row deduct"><span>Tax (10%)</span><span id="psTax"></span></div>
+                    <div class="ps-row total-deduct"><span>Total Deductions</span><span id="psTotalDeduct"></span></div>
+                </div>
+            </div>
+
+            <div class="net-pay-bar">
+                <span>NET PAY</span>
+                <span id="psNetPay"></span>
+            </div>
+
+            <div style="text-align:center; margin-top:20px;">
+                <button class="btn-primary" onclick="window.print()">🖨 Print Payslip</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    function fmt(n) { return '₹' + n.toLocaleString('en-IN', {minimumFractionDigits:2}); }
+
+    function loadPayslip() {
+        const val = document.getElementById('empSelect').value;
+        if (!val) return;
+        const [id, name, dept, salaryStr, joinDate] = val.split('|');
+        const basic = parseFloat(salaryStr);
+        const hra = basic * 0.40;
+        const da = basic * 0.20;
+        const gross = basic + hra + da;
+        const pf = basic * 0.12;
+        const tax = gross > 50000 ? gross * 0.10 : 0;
+        const netPay = gross - pf - tax;
+
+        document.getElementById('psName').innerText = name;
+        document.getElementById('psDept').innerText = dept;
+        document.getElementById('psId').innerText = 'ID: ' + id + ' | Joined: ' + joinDate;
+        document.getElementById('psAvatar').innerText = name.split(' ').map(n=>n[0]).join('');
+        document.getElementById('psMonth').innerText = new Date().toLocaleString('en-IN', {month:'long', year:'numeric'});
+        document.getElementById('psBasic').innerText = fmt(basic);
+        document.getElementById('psHRA').innerText = fmt(hra);
+        document.getElementById('psDA').innerText = fmt(da);
+        document.getElementById('psGross').innerText = fmt(gross);
+        document.getElementById('psPF').innerText = '- ' + fmt(pf);
+        document.getElementById('psTax').innerText = '- ' + fmt(tax);
+        document.getElementById('psTotalDeduct').innerText = '- ' + fmt(pf + tax);
+        document.getElementById('psNetPay').innerText = fmt(netPay);
+        document.getElementById('payslipCard').style.display = 'block';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayrollPro — Add Employee</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <span>PayrollPro</span>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Employees
+            </a>
+            <a href="add-employee.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Add Employee
+            </a>
+            <a href="payslip.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Payslip
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="avatar">KV</div>
+            <div>
+                <div class="user-name">Admin</div>
+                <div class="user-role">HR Manager</div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Add Employee</h1>
+                <p class="page-sub">Register a new team member</p>
+            </div>
+            <a href="index.html" class="btn-outline">← Back</a>
+        </div>
+
+        <div class="form-card">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Ravi Kumar" />
+                </div>
+                <div class="form-group">
+                    <label>Employee ID</label>
+                    <input type="number" id="empId" placeholder="e.g. 26" />
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="dept">
+                        <option value="">-- Select Department --</option>
+                        <option>Engineering</option>
+                        <option>HR</option>
+                        <option>Finance</option>
+                        <option>Marketing</option>
+                        <option>Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Basic Salary (₹)</label>
+                    <input type="number" id="salary" placeholder="e.g. 50000" />
+                </div>
+                <div class="form-group">
+                    <label>Join Date</label>
+                    <input type="date" id="joinDate" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="e.g. ravi@company.com" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-primary" onclick="addEmployee()">Add Employee</button>
+                <button class="btn-outline" onclick="clearForm()">Clear</button>
+            </div>
+
+            <div id="successMsg" class="success-msg" style="display:none">
+                ✅ Employee added successfully!
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    function addEmployee() {
+        const name = document.getElementById('name').value;
+        const dept = document.getElementById('dept').value;
+        const salary = document.getElementById('salary').value;
+        const joinDate = document.getElementById('joinDate').value;
+
+        if (!name || !dept || !salary || !joinDate) {
+            alert('Please fill all required fields!');
+            return;
+        }
+
+        document.getElementById('successMsg').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('successMsg').style.display = 'none';
+            clearForm();
+        }, 3000);
+    }
+
+    function clearForm() {
+        ['name','empId','dept','salary','joinDate','email'].forEach(id => {
+            document.getElementById(id).value = '';
+        });
+    }
+</script>
+</body>
+</html>

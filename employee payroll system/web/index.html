@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayrollPro — Employee Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <span>PayrollPro</span>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Employees
+            </a>
+            <a href="add-employee.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Add Employee
+            </a>
+            <a href="payslip.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Payslip
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="avatar">KV</div>
+            <div>
+                <div class="user-name">Admin</div>
+                <div class="user-role">HR Manager</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Employees</h1>
+                <p class="page-sub">Manage your team members</p>
+            </div>
+            <a href="add-employee.html" class="btn-primary">+ Add Employee</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Employees</div>
+                <div class="stat-value">25</div>
+                <div class="stat-tag">5 departments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg. Basic Salary</div>
+                <div class="stat-value">₹46,480</div>
+                <div class="stat-tag">monthly</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Highest Salary</div>
+                <div class="stat-value">₹72,000</div>
+                <div class="stat-tag">Harish Chandra</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Engineering</div>
+                <div class="stat-value">6</div>
+                <div class="stat-tag">largest dept</div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            <div class="table-header">
+                <input type="text" class="search-input" placeholder="🔍  Search employees..." oninput="filterTable(this.value)">
+                <select class="filter-select" onchange="filterDept(this.value)">
+                    <option value="">All Departments</option>
+                    <option>Engineering</option>
+                    <option>HR</option>
+                    <option>Finance</option>
+                    <option>Marketing</option>
+                    <option>Admin</option>
+                </select>
+            </div>
+            <table id="empTable">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Basic Salary</th>
+                    <th>Join Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="tableBody">
+                <tr><td>1</td><td>Ravi Kumar</td><td><span class="badge eng">Engineering</span></td><td>₹55,000</td><td>2023-01-15</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>2</td><td>Priya Sharma</td><td><span class="badge hr">HR</span></td><td>₹40,000</td><td>2022-06-01</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>3</td><td>Arjun Das</td><td><span class="badge fin">Finance</span></td><td>₹48,000</td><td>2023-09-10</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>4</td><td>Sneha Reddy</td><td><span class="badge eng">Engineering</span></td><td>₹62,000</td><td>2021-03-22</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>5</td><td>Karthik Menon</td><td><span class="badge mkt">Marketing</span></td><td>₹38,000</td><td>2023-07-01</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>6</td><td>Divya Nair</td><td><span class="badge hr">HR</span></td><td>₹42,000</td><td>2022-11-15</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>7</td><td>Amit Patel</td><td><span class="badge fin">Finance</span></td><td>₹51,000</td><td>2020-08-10</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>8</td><td>Lakshmi Iyer</td><td><span class="badge eng">Engineering</span></td><td>₹70,000</td><td>2019-05-05</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>9</td><td>Rahul Verma</td><td><span class="badge mkt">Marketing</span></td><td>₹35,000</td><td>2024-01-20</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>10</td><td>Meena Krishnan</td><td><span class="badge adm">Admin</span></td><td>₹32,000</td><td>2023-03-11</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>11</td><td>Suresh Babu</td><td><span class="badge eng">Engineering</span></td><td>₹58,000</td><td>2021-09-30</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>12</td><td>Ananya Singh</td><td><span class="badge fin">Finance</span></td><td>₹45,000</td><td>2022-04-18</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>13</td><td>Vijay Shankar</td><td><span class="badge adm">Admin</span></td><td>₹30,000</td><td>2024-02-01</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>14</td><td>Pooja Tiwari</td><td><span class="badge hr">HR</span></td><td>₹39,000</td><td>2023-06-25</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>15</td><td>Naveen Kumar</td><td><span class="badge mkt">Marketing</span></td><td>₹41,000</td><td>2022-08-14</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>16</td><td>Deepika Rao</td><td><span class="badge eng">Engineering</span></td><td>₹67,000</td><td>2020-12-01</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>17</td><td>Manoj Pillai</td><td><span class="badge fin">Finance</span></td><td>₹53,000</td><td>2021-07-19</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>18</td><td>Kavitha Nair</td><td><span class="badge hr">HR</span></td><td>₹44,000</td><td>2022-02-28</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>19</td><td>Santhosh Raj</td><td><span class="badge mkt">Marketing</span></td><td>₹37,000</td><td>2023-11-05</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>20</td><td>Bhavana Menon</td><td><span class="badge adm">Admin</span></td><td>₹31,000</td><td>2024-03-15</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>21</td><td>Harish Chandra</td><td><span class="badge eng">Engineering</span></td><td>₹72,000</td><td>2018-10-10</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>22</td><td>Rekha Iyer</td><td><span class="badge fin">Finance</span></td><td>₹49,000</td><td>2022-09-22</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>23</td><td>Arun Krishnan</td><td><span class="badge mkt">Marketing</span></td><td>₹43,000</td><td>2021-05-30</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>24</td><td>Swetha Reddy</td><td><span class="badge hr">HR</span></td><td>₹38,000</td><td>2023-08-17</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                <tr><td>25</td><td>Prasad Venkat</td><td><span class="badge adm">Admin</span></td><td>₹34,000</td><td>2022-01-09</td><td><a href="payslip.html" class="btn-sm">Payslip</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script>
+    function filterTable(val) {
+        const rows = document.querySelectorAll('#tableBody tr');
+        rows.forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+        });
+    }
+    function filterDept(val) {
+        const rows = document.querySelectorAll('#tableBody tr');
+        rows.forEach(row => {
+            row.style.display = (!val || row.innerText.includes(val)) ? '' : 'none';
+        });
+    }
+</script>
+</body>
+</html>
